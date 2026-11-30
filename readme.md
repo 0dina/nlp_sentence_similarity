@@ -7,6 +7,31 @@ but also on analyzing reasoning limitations through failure case analysis.
 
 ---
 
+## Quick start | 실행 안내
+
+| File | Purpose |
+| --- | --- |
+| [embedder.py](embedder.py) | Sentence embedding and cosine similarity |
+| [evaluate.py](evaluate.py) | CSV evaluation command |
+| [analysis.ipynb](analysis.ipynb) | Dataset sampling, visualization and failure analysis |
+| [data/sts_analysis_result.csv](data/sts_analysis_result.csv) | Saved 200-pair analysis table |
+| [output.png](output.png) | Saved figure |
+
+```sh
+python -m pip install -r requirements.txt
+python evaluate.py
+```
+
+The command re-evaluates the sentence pairs in the saved analysis table and writes new results to `outputs/sts_result.csv`. The first run may download the embedding model. Original results stay in `data/`.
+
+다른 CSV를 평가하려면 `sentence1`, `sentence2`, `score` 열을 준비하고 경로를 지정합니다.
+
+```sh
+python evaluate.py --input path/to/pairs.csv --output outputs/custom_result.csv
+```
+
+To reproduce the sampling and plots, open `analysis.ipynb` in Jupyter with the repository root as the working directory. The notebook uses the `datasets`, `matplotlib` and `scipy` dependencies included in `requirements.txt`.
+
 ## Motivation
 
 In previous Computer Vision projects, I observed that high numerical metrics do not always align

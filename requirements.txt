@@ -4,3 +4,8 @@ sentence-transformers
 pandas
 scikit-learn
 numpy
+
+# Evaluation and analysis notebook
+scipy
+matplotlib
+datasets
